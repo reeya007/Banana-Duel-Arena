@@ -6,6 +6,8 @@ const db = require('../db/database');
 const requireAuth = require('../middleware/requireAuth');
 
 const router = express.Router();
+// A hash made once at start-up, so an unknown username costs the same time as a wrong password
+const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', 12);
 
 // Brute-force protection: 5 login attempts per 15 minutes per IP
 const loginLimiter = rateLimit({
@@ -40,8 +42,8 @@ router.post('/login', loginLimiter, rules, async (req, res) => {
   }
   const { username, password } = req.body;
   const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
-  const ok = user && (await bcrypt.compare(password, user.password_hash));
-  if (!ok) return res.status(401).json({ error: 'Wrong username or password' });
+  const match = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);
+  const ok = user && match;  if (!ok) return res.status(401).json({ error: 'Wrong username or password' });
 
   // New session ID on login prevents session fixation
   req.session.regenerate((err) => {

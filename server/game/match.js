@@ -1,7 +1,7 @@
 const { getPuzzle } = require('../services/bananaService');
 const { saveMatchResult } = require('./saveResult');
 
-const ROUND_MS = 30000;      // 30 second limit per round
+const ROUND_MS = 60000;      // 60 second limit per round
 const LOCK_MS = 3000;        // lockout after a wrong answer
 const WINS_NEEDED = 3;       // best of 5
 const MAX_ROUNDS = 5;

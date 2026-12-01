@@ -10,7 +10,7 @@ Feature Status
 Register, log in, log out (bcrypt, server-side sessions) Done
 Protected pages and protected API routes Done
 Practice mode using the Banana API Done
-Quick-match duel (best of 5, 30-second rounds, 3-second lockout) Done
+Quick-match duel (best of 5, 60-second rounds, 3-second lockout) Done
 Same puzzle sent to both players at the same moment Done
 Results saved, Elo ratings (K = 32), top-20 leaderboard Done
 Profile page with match history and win rate Done

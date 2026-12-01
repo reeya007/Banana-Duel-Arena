@@ -11,6 +11,7 @@ const router = express.Router();
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
+  skipSuccessfulRequests: true, // only failed attempts count
   message: { error: 'Too many attempts, try again later' },
 });
 

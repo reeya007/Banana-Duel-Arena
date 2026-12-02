@@ -16,6 +16,9 @@ Results saved, Elo ratings (K = 32), top-20 leaderboard Done
 Profile page with match history and win rate Done
 API timeout (5 s), one retry and friendly error messages Done
 15-second reconnect before forfeit Done
+Game-style UI: title screen, main menu, HUD, VS splash, sound effects Done
+Keyboard controls on every screen (see Controls below) Done
+Clear red error messages on the login / register form Done
 Bonus trivia question (Open Trivia DB) Planned
 Private rooms with a share code Not built
 Technologies Used
@@ -53,6 +56,18 @@ npm start
 
 To test a duel on one computer, log in as one user in a normal browser window and as a second user in an incognito window.
 
+Controls
+
+Every screen can be played with the keyboard (keydown / keyup events). Press ? or H on any screen to see its controls.
+
+Screen  Keys
+Title screen  Enter submits, Left/Right switch Log in / Register, Caps Lock warning on the password box
+Main menu  Up/Down or W/S choose, Enter or Space open, 1-5 jump to an option
+Practice  0-9 answer, N or Space new puzzle
+Duel  Enter find a match, 0-9 answer instantly, Esc cancel search / leave match (asks first)
+Hall of Fame  Up/Down browse players, Enter open profile, R refresh
+Everywhere  Esc back, M sound on/off, ? or H controls
+
 Architecture
 REST over HTTP
 WebSocket via Socket.IO
@@ -66,7 +81,7 @@ REST is used for request-response actions (login, practice, leaderboard, profile
 
 Project Structure
 client/ Pages and browser scripts
-js/ auth.js, practice.js, duel.js, ui.js, leaderboard.js, profile.js
+js/ ui.js (shared HUD, keyboard, sounds, keypad), auth.js, menu.js, practice.js, duel.js, leaderboard.js, profile.js
 server/
 app.js Express setup, security headers, sessions
 socket.js Socket.IO setup and session check on connect

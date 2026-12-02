@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice | Banana Duel Arena</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-back="home.html">
+  <header class="hud">
+    <div class="hud-left">
+      <button id="back-btn" class="hud-back" type="button"><span aria-hidden="true">◀</span> Menu <kbd>Esc</kbd></button>
+    </div>
+    <div class="hud-title">Practice</div>
+    <div class="hud-right">
+      <button id="help-btn" class="icon-btn" type="button" aria-label="Show controls">?</button>
+      <button id="sound-btn" class="icon-btn" type="button" aria-label="Sound on or off">🔊</button>
+      <div class="player-badge" id="player-badge">
+        <span class="avatar" id="hud-avatar">?</span>
+        <span class="pb-text"><span class="pb-name" id="hud-name">…</span><span class="pb-rating" id="hud-rating"></span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="screen wide play-screen">
+   <div class="play-layout">
+    <div class="stage" id="stage">
+      <img id="puzzle" alt="Banana puzzle: find the hidden digit">
+      <div class="loader" id="loader" hidden></div>
+      <p class="stage-msg" id="stage-msg"></p>
+    </div>
+
+    <div class="play-side">
+    <div class="stat-row">
+      <div class="stat" id="stat-solved"><div class="stat-value" id="solved">0</div><div class="stat-label">Solved</div></div>
+      <div class="stat" id="stat-streak"><div class="stat-value" id="streak">0</div><div class="stat-label">🔥 Streak</div></div>
+      <div class="stat" id="stat-best"><div class="stat-value" id="best">0</div><div class="stat-label">Best</div></div>
+    </div>
+
+    <p class="result-line" id="result" aria-live="polite"></p>
+
+    <div class="keypad-wrap">
+      <div class="keypad" id="keypad" aria-label="Answer keypad"></div>
+    </div>
+
+    <div class="action-row">
+      <button id="new-puzzle-btn" class="btn btn-blue" type="button">New puzzle <kbd>N</kbd></button>
+    </div>
+
+    <p class="controls-hint">
+      <span><kbd>0</kbd>–<kbd>9</kbd> answer</span>
+      <span><kbd>N</kbd> / <kbd>Space</kbd> new puzzle</span>
+      <span><kbd>Esc</kbd> menu</span>
+      <span><kbd>?</kbd> controls</span>
+    </p>
+    </div>
+   </div>
+  </main>
+
+  <script src="js/ui.js"></script>
+  <script src="js/practice.js"></script>
+</body>
+</html>

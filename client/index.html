@@ -5,25 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Banana Duel Arena</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div class="auth-wrap">
-    <div class="card auth-card">
-      <div class="logo">🍌</div>
-      <h1>Banana Duel Arena</h1>
-      <p class="subtitle">Race a friend to solve the banana puzzle first.</p>
-      <div class="stack">
-        <input id="username" placeholder="Username" autocomplete="username">
-        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-        <div class="row">
-          <button id="login-btn">Log in</button>
-          <button id="register-btn" class="btn-secondary">Register</button>
-        </div>
+  <main class="title-screen">
+    <header>
+      <div class="logo-banana" aria-hidden="true">🍌</div>
+      <h1 class="logo-title"><span>Banana</span><span>Duel Arena</span></h1>
+      <p class="tagline">Spot the hidden digit. Beat your rival. Climb the ranks.</p>
+    </header>
+
+    <section class="panel auth-panel" id="auth-panel">
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button type="button" class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="auth-form">Log in</button>
+        <button type="button" class="tab" role="tab" id="tab-register" aria-selected="false" aria-controls="auth-form" tabindex="-1">Register</button>
       </div>
-      <p id="message" class="msg"></p>
-    </div>
-  </div>
+
+      <form id="auth-form" novalidate>
+        <div id="alert" class="alert" role="alert" hidden></div>
+
+        <div class="field" id="field-username">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" maxlength="20" spellcheck="false"
+                 placeholder="e.g. banana_king" aria-describedby="username-hint username-error">
+          <p class="field-hint" id="username-hint" hidden>3–20 letters, numbers or _</p>
+          <p class="field-error" id="username-error"></p>
+        </div>
+
+        <div class="field" id="field-password">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72"
+                   placeholder="Your password" aria-describedby="caps-warning password-error">
+            <button type="button" class="peek" id="peek-btn" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="caps-warning" id="caps-warning" hidden>⇪ Caps Lock is on</p>
+          <p class="field-error" id="password-error"></p>
+        </div>
+
+        <div class="field" id="field-confirm" hidden>
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" maxlength="72"
+                 placeholder="Type it again" aria-describedby="confirm-error">
+          <p class="field-error" id="confirm-error"></p>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-big btn-block">Log in</button>
+      </form>
+      <p class="press-hint">Press <kbd>Enter</kbd> to play</p>
+    </section>
+
+    <a class="link-subtle" href="leaderboard.html">🏆 View the Hall of Fame</a>
+  </main>
+
+  <script src="js/ui.js"></script>
   <script src="js/auth.js"></script>
 </body>
 </html>

@@ -31,6 +31,11 @@ function join(io, socket) {
   match.start();
 }
 
+// The player pressed Cancel while searching for an opponent
+function leave(socket) {
+  if (waiting && waiting.id === socket.id) waiting = null;
+}
+
 function getMatch(socket) {
   return matches.get(userRoom.get(socket.userId));
 }
@@ -53,4 +58,4 @@ function handleReconnect(socket) {
   return match ? match.rejoin(socket) : false;
 }
 
-module.exports = { join, handleAnswer, handleDisconnect, handleReconnect };
+module.exports = { join, leave, handleAnswer, handleDisconnect, handleReconnect };

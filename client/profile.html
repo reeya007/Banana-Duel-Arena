@@ -5,31 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profile | Banana Duel Arena</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="home.html">🍌 Banana Duel Arena</a>
-      <a class="link" href="home.html">Practice</a>
-      <a class="link" href="duel.html">Duel</a>
-      <a class="link" href="leaderboard.html">Leaderboard</a>
-      <a class="link active" href="profile.html">Profile</a>
-      <span id="welcome"></span>
-      <button id="logout-btn" class="btn-ghost">Log out</button>
+<body data-back="home.html">
+  <header class="hud">
+    <div class="hud-left">
+      <button id="back-btn" class="hud-back" type="button"><span aria-hidden="true">◀</span> <span id="back-label">Menu</span> <kbd>Esc</kbd></button>
     </div>
-  </nav>
+    <div class="hud-title" id="hud-title">My Profile</div>
+    <div class="hud-right">
+      <button id="help-btn" class="icon-btn" type="button" aria-label="Show controls">?</button>
+      <button id="sound-btn" class="icon-btn" type="button" aria-label="Sound on or off">🔊</button>
+      <div class="player-badge" id="player-badge">
+        <span class="avatar" id="hud-avatar">?</span>
+        <span class="pb-text"><span class="pb-name" id="hud-name">…</span><span class="pb-rating" id="hud-rating"></span></span>
+      </div>
+    </div>
+  </header>
 
-  <main class="container">
-    <h1 id="name">Profile</h1>
-    <p id="summary" class="summary"></p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Opponent</th><th>Result</th><th>Score</th><th>Date</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
+  <main class="screen">
+   <div class="two-col profile-cols">
+    <section class="panel" id="card" hidden>
+      <div class="profile-head">
+        <span class="avatar xl" id="avatar">?</span>
+        <div>
+          <h1 class="profile-name" id="name">Player</h1>
+          <div class="rank-title" id="rank-title"></div>
+        </div>
+        <div class="rating-big">
+          <div class="stat-value" id="rating">1000</div>
+          <div class="stat-label">Elo rating</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-value" id="games">0</div><div class="stat-label">Games</div></div>
+        <div class="stat"><div class="stat-value" id="wins">0</div><div class="stat-label">Wins</div></div>
+        <div class="stat"><div class="stat-value" id="losses">0</div><div class="stat-label">Losses / draws</div></div>
+        <div class="stat"><div class="stat-value" id="winrate">0%</div><div class="stat-label">Win rate</div></div>
+      </div>
+      <div class="winbar" id="winbar"><div class="winbar-fill" id="winbar-fill"></div></div>
+    </section>
+
+    <div>
+    <h2 class="section-title" id="form-title" hidden>Recent form</h2>
+    <div class="form-row" id="form-row"></div>
+
+    <h2 class="section-title" id="history-title" hidden>Match history</h2>
+    <ul class="history scroll-list" id="rows"></ul>
+    <p class="empty" id="message" hidden></p>
     </div>
-    <p id="message" class="msg"></p>
+   </div>
   </main>
 
   <script src="js/ui.js"></script>

@@ -27,6 +27,7 @@ module.exports = function setupSocket(httpServer, sessionMiddleware) {
     matchmaker.handleReconnect(socket);
 
     socket.on('queue:join', () => matchmaker.join(io, socket));
+    socket.on('queue:leave', () => matchmaker.leave(socket));
     socket.on('answer:submit', (data) => matchmaker.handleAnswer(socket, data));
     socket.on('disconnect', () => {
       console.log(`[Socket] disconnected: ${socket.username}`);

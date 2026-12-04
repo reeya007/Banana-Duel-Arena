@@ -16,3 +16,10 @@ CREATE TABLE IF NOT EXISTS rounds (
   match_id INTEGER REFERENCES matches(id),
   round_no INTEGER, winner_id INTEGER, time_ms INTEGER, puzzle_url TEXT
 );
+
+-- Indexes so the leaderboard and profile queries stay fast as the matches table grows
+CREATE INDEX IF NOT EXISTS idx_users_rating ON users(rating);
+CREATE INDEX IF NOT EXISTS idx_matches_player1 ON matches(player1_id);
+CREATE INDEX IF NOT EXISTS idx_matches_player2 ON matches(player2_id);
+CREATE INDEX IF NOT EXISTS idx_matches_winner ON matches(winner_id);
+CREATE INDEX IF NOT EXISTS idx_rounds_match ON rounds(match_id);

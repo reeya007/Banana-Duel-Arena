@@ -6,6 +6,7 @@ const LOCK_MS = 3000;        // lockout after a wrong answer
 const WINS_NEEDED = 3;       // best of 5
 const MAX_ROUNDS = 5;
 const RECONNECT_MS = 15000;  // how long a disconnected player has to come back
+const MAX_API_FAILURES = 4; // give up (about a minute) if the Banana API keeps failing
 
 class Match {
   constructor(io, roomId, socketA, socketB, onEnd) {
@@ -30,6 +31,7 @@ class Match {
     this.ended = false;
     this.startedAt = Date.now();
     this.roundLog = []; // saved to the rounds table when the match ends
+    this.apiFailures = 0;
     socketA.join(roomId);
     socketB.join(roomId);
   }
@@ -54,6 +56,7 @@ class Match {
     try {
       const puzzle = await getPuzzle();
       if (this.ended) return;
+      this.apiFailures = 0;
       this.solution = puzzle.solution;          // stays on the server
       this.puzzleUrl = puzzle.image;
       this.roundActive = true;
@@ -70,7 +73,13 @@ class Match {
       // Timer event: nobody scores if time runs out
       this.timer = setTimeout(() => this.endRound(null), ROUND_MS);
     } catch (err) {
+      if (this.ended) return;
       this.round--;
+      this.apiFailures++;
+      // Do not leave both players stuck forever if the API is down
+      if (this.apiFailures >= MAX_API_FAILURES) {
+        return this.cancel('The puzzle service is down, so the match was cancelled. Ratings did not change.');
+      }
       this.io.to(this.roomId).emit('api:error', { message: 'Puzzle service busy. Retrying in 5 seconds...' });
       setTimeout(() => this.nextRound(), 5000);
     }
@@ -163,6 +172,18 @@ class Match {
       lockMs: Math.max(0, player.lockedUntil - Date.now()),
     });
     return true;
+  }
+
+  // The match cannot go on (e.g. the Banana API is down). Nothing is saved and ratings stay the same.
+  cancel(message) {
+    if (this.ended) return;
+    this.ended = true;
+    this.roundActive = false;
+    clearTimeout(this.timer);
+    this.players.forEach((p) => clearTimeout(p.dcTimer));
+    console.log(`[Match] ${this.roomId} cancelled: ${message}`);
+    this.io.to(this.roomId).emit('match:cancelled', { message });
+    this.onEnd(this);
   }
 
   endMatch(forcedWinnerIdx = null, reason = 'finished') {

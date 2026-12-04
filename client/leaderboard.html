@@ -3,33 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Leaderboard | Banana Duel Arena</title>
+  <title>Hall of Fame | Banana Duel Arena</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="home.html">🍌 Banana Duel Arena</a>
-      <a class="link" href="home.html">Practice</a>
-      <a class="link" href="duel.html">Duel</a>
-      <a class="link active" href="leaderboard.html">Leaderboard</a>
-      <a class="link" href="profile.html">Profile</a>
-      <span id="welcome"></span>
-      <button id="logout-btn" class="btn-ghost">Log out</button>
+<body data-back="home.html">
+  <header class="hud">
+    <div class="hud-left">
+      <button id="back-btn" class="hud-back" type="button"><span aria-hidden="true">◀</span> Menu <kbd>Esc</kbd></button>
     </div>
-  </nav>
+    <div class="hud-title">Hall of Fame</div>
+    <div class="hud-right">
+      <button id="help-btn" class="icon-btn" type="button" aria-label="Show controls">?</button>
+      <button id="sound-btn" class="icon-btn" type="button" aria-label="Sound on or off">🔊</button>
+      <div class="player-badge" id="player-badge">
+        <span class="avatar" id="hud-avatar">?</span>
+        <span class="pb-text"><span class="pb-name" id="hud-name">…</span><span class="pb-rating" id="hud-rating"></span></span>
+      </div>
+    </div>
+  </header>
 
-  <main class="container">
-    <h1>Leaderboard</h1>
-    <p class="subtitle">Top 20 players by Elo rating.</p>
-    <div class="table-wrap">
-      <table class="lb">
-        <thead><tr><th>#</th><th>Player</th><th>Rating</th><th>Wins</th><th>Games</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
+  <main class="screen">
+    <h1 class="screen-title">🏆 Hall of Fame</h1>
+    <p class="screen-sub">Top 20 players by Elo rating. Pick a player to see their record.</p>
+
+    <div class="two-col">
+      <div class="podium" id="podium"></div>
+      <div>
+        <ol class="ranklist scroll-list" id="rows"></ol>
+        <p class="empty" id="message" hidden></p>
+      </div>
     </div>
-    <p id="message" class="msg"></p>
+
+    <p class="controls-hint">
+      <span><kbd>↑</kbd><kbd>↓</kbd> browse</span>
+      <span><kbd>Enter</kbd> open</span>
+      <span><kbd>R</kbd> refresh</span>
+      <span><kbd>Esc</kbd> menu</span>
+    </p>
   </main>
 
   <script src="js/ui.js"></script>
